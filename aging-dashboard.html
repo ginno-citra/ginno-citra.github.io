@@ -83,8 +83,8 @@
       </article>
 
       <article class="proj">
-        <div><h3>Charges posted on the report date</h3></div>
-        <div><p>A charge posted on the report date, April 30, 2025, has a Months Back of 0, so it falls in the 0&ndash;30 days bucket and is treated as owed, not hidden. This is a result of the Posting Date rule, not a separate rule.</p></div>
+        <div><h3>Charges posted on the snapshot date</h3></div>
+        <div><p>A charge posted on the snapshot date, April 30, 2025, has a Months Back of 0, so it falls in the 0&ndash;30 days bucket and is treated as owed, not hidden. This is a result of the Posting Date rule, not a separate rule.</p></div>
       </article>
 
       <article class="proj">
@@ -115,11 +115,11 @@
       <p>Three pieces of DAX drive the aging numbers: a Months Back column, the Aging Bucket column, and the Over 90 Days measure.</p>
 
       <h3 style="margin:2rem 0 .25rem;font:700 1.25rem var(--head)">Months Back</h3>
-      <p>Months Back turns each charge's Posting Date into a whole number of billing months before the report month: 0 for April 2025 billing, 1 for March, and so on. The year difference is multiplied by 12 so that charges from earlier years count correctly, and then the month difference is added. The ledger holds no charges after the report month, so it is never negative.</p>
+      <p>Months Back turns each charge's Posting Date into a whole number of billing months before the snapshot month: 0 for April 2025 billing, 1 for March, and so on. The year difference is multiplied by 12 so that charges from earlier years count correctly, and then the month difference is added. The ledger holds no charges after the snapshot month, so it is never negative.</p>
 <pre class="code" tabindex="0"><code>Months Back =
 ( YEAR ( DATE ( 2025, 4, 30 ) ) - YEAR ( 'Customer Ledger Entries'[Posting Date] ) ) * 12
     + MONTH ( DATE ( 2025, 4, 30 ) ) - MONTH ( 'Customer Ledger Entries'[Posting Date] )</code></pre>
-      <p>The report date is written into the formula as April 30, 2025, which keeps this snapshot fixed and matches the anonymized data. A live report would take the date from the latest posting date or the end of the current month instead.</p>
+      <p>The snapshot date is written into the formula as April 30, 2025, which keeps the numbers fixed and matches the anonymized data. A live report would take the date from the latest posting date or the end of the current month instead.</p>
 
       <h3 style="margin:2rem 0 .25rem;font:700 1.25rem var(--head)">Aging Bucket</h3>
       <p>The conditions are checked from top to bottom and the first match wins, so payments are caught first and labeled as advance payments instead of landing in an aging bucket.</p>
