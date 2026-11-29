@@ -26,7 +26,7 @@
       <h1>Title monitoring dashboard</h1>
       <p>A Power BI report that tracks where each title is, which ones have been released or are overdue, and whether the property system is up to date.</p>
       <div class="meta">
-        <span><strong>Tools:</strong> Power BI, DAX, Power Query, Excel</span>
+        <span><strong>Tools:</strong> Power BI, DAX, Power Query, Smartsheet, Excel</span>
         <span><strong>Data:</strong> Anonymized title records</span>
       </div>
     </div>
@@ -35,7 +35,9 @@
   <section class="mint body">
     <div class="wrap">
       <h2>The problem</h2>
-      <p>Titles move in and out of the vault, and every movement needs to be recorded. The team needs to know where each title is, which have been released, which are overdue, and whether the property system matches what has actually happened. The dashboard tracks about 900 titles, with more coming, and Finance manages it.</p>
+      <p>Titles move in and out of the vault, and every movement needs to be recorded. The team needs to know where each title is, which have been released, which are overdue, and whether the property system matches what has actually happened. At work the dashboard tracks about 900 titles, with more coming, and Finance manages it. The screenshots on this page use anonymized sample data, so their counts are different.</p>
+      <p><strong>The result at work:</strong> the dashboard replaces manual checking of the title records. Finance, who are also the custodian of the titles, used to check them by hand, and can now see where each title is and which are overdue without going through them one by one.</p>
+      <p><strong>A few terms.</strong> A TCT is a Transfer Certificate of Title, the document that proves who owns a piece of land. The vault is where the physical titles are kept. The property system is the system where each title's status should also be recorded.</p>
       <figure class="shot"><span class="ph">Dashboard overview showing title-monitoring KPIs, including titles in the vault, property system completion, released titles and overdue titles, alongside the movement reconciliation, pending-recording summary and title-level details.</span><a href="assets/title-monitoring-dashboard.png" target="_blank" rel="noopener"><img src="assets/title-monitoring-dashboard.png" alt="Title Monitoring Power BI dashboard with KPI cards, a title movement reconciliation, a pending recording table and a title detail table" onload="this.closest('figure').classList.add('ok')" onerror="this.remove()"></a></figure>
       <p class="cap">The full dashboard with sample data. Click the image to see it full size.</p>
     </div>
@@ -48,6 +50,7 @@
       <article class="proj"><div><h3>Title movement reconciliation</h3></div><div><p>By physical location, it shows the initial title count, new titles, permanent and temporary releases, returned titles and the titles now in the vault.</p></div></article>
       <article class="proj"><div><h3>Projects pending recording</h3></div><div><p>The number of pending titles for each project, with remarks that explain what is holding each group up.</p></div></article>
       <article class="proj"><div><h3>Title detail</h3></div><div><p>Every title with its project, TCT number, registered owner, lot, status, aging, release date, who it was released to and the purpose.</p></div></article>
+      <article class="proj"><div><h3>Data source</h3></div><div><p>At work, the team tracks the titles in Smartsheet, and the dashboard connects to that sheet and reads from it. The number of days out is calculated in Smartsheet itself, and it stops once a return date is entered, so the dashboard receives it as a ready column. For this page, I exported the sheet to Excel, anonymized the records there, and connected the report to that file.</p></div></article>
       <article class="proj"><div><h3>Slicers</h3></div><div><p>An as-of date, plus filters for project, status and aging, with a reset button to clear them.</p></div></article>
     </div>
   </section>
@@ -65,10 +68,39 @@
     <div class="wrap">
       <h2>Design decisions</h2>
       <p class="lede">Each decision below answers a real question about how the numbers should be read.</p>
-      <article class="proj"><div><h3>What counts as overdue</h3></div><div><p>A title is overdue when it was temporarily released to Sales or Operations, has not been given back to the custodian, and has been out for more than 60 days. This keeps the overdue count focused on titles that should have come back.</p></div></article>
+      <article class="proj"><div><h3>What counts as overdue</h3></div><div><p>A title is overdue when it was temporarily released to Sales or Operations, has not been returned to the custodian, and has been out for more than 60 days. This keeps the overdue count focused on titles that should have come back.</p>
+<p>In Smartsheet the status is picked from a dropdown list that includes a temporary release to Sales or to Operations, so the measure only needs to look for the word &ldquo;Temporary&rdquo;. Smartsheet counts the days out and stops counting once a return date is entered, even if the status has not been changed yet, so a returned title drops out of the count.</p>
+<p>The Overdue Titles measure counts the titles whose TCT Status contains the word &ldquo;Temporary&rdquo; and that have been out for more than 60 days:</p>
+<pre class="code" tabindex="0"><code>Overdue Titles =
+CALCULATE (
+    COUNTROWS ( 'TITLE MONITORING' ),
+    FILTER (
+        'TITLE MONITORING',
+        CONTAINSSTRING ( 'TITLE MONITORING'[TCT Status], "Temporary" )
+            &amp;&amp; 'TITLE MONITORING'[# of Days Out] &gt; 60
+    )
+)</code></pre></div></article>
       <article class="proj"><div><h3>Releases shown as negatives</h3></div><div><p>Permanent and temporary releases appear as negative numbers, so the reconciliation reads like a running balance and the drop in total titles is easy to see. In the sample data, 980 + 11 &minus; 25 &minus; 26 + 1 = 941 titles in the vault.</p></div></article>
-      <article class="proj"><div><h3>Statuses matched by their wording</h3></div><div><p>The measures look for words such as &ldquo;temporary&rdquo; and &ldquo;permanent&rdquo; in the status instead of using a fixed list, so new status names still land in the right column.</p></div></article>
-      <article class="proj"><div><h3>Aging for temporary releases</h3></div><div><p>Days out are grouped into 0&ndash;30, 31&ndash;60, 61&ndash;90, 91&ndash;120 and 120+ days, and the Aging slicer filters by those groups. Only titles on temporary release get a bucket.</p></div></article>
+      <article class="proj"><div><h3>Counting titles in the vault</h3></div><div><p>The Titles In Vault KPI counts the titles whose status is &ldquo;Title in Custody&rdquo; and adds the returned titles, because a title that has come back is in the vault again even though its status has changed.</p>
+<pre class="code" tabindex="0"><code>Titles In Vault =
+CALCULATE ( [Total Titles], 'TITLE MONITORING'[TCT Status] = "Title in Custody" )
+    + [Returned]</code></pre></div></article>
+      <article class="proj"><div><h3>Statuses matched by their wording</h3></div><div><p>The release and overdue measures look for words such as &ldquo;temporary&rdquo; and &ldquo;permanent&rdquo; in the status instead of using a fixed list, so new status names still land in the right column. The vault count is the exception: it uses the exact status &ldquo;Title in Custody&rdquo;. Because people pick the status from a dropdown in Smartsheet, the wording stays consistent and the match is reliable. The Aging Bucket column below uses the same idea.</p></div></article>
+      <article class="proj"><div><h3>Aging for temporary releases</h3></div><div><p>Days out are grouped into 0&ndash;30, 31&ndash;60, 61&ndash;90, 91&ndash;120 and 120+ days, and the Aging slicer filters by those groups. Only titles on temporary release get a bucket.</p>
+<p>It is a calculated column. CONTAINSSTRING checks whether the TCT Status contains the word &ldquo;Temporary&rdquo;, so any temporary status qualifies. The # of Days Out column is calculated in Smartsheet, not in Power BI. For those titles, SWITCH checks the number of days out from the shortest range to the longest, and every other title gets a blank bucket.</p>
+<pre class="code" tabindex="0"><code>Aging Bucket =
+IF (
+    CONTAINSSTRING ( 'TITLE MONITORING'[TCT Status], "Temporary" ),
+    SWITCH (
+        TRUE (),
+        'TITLE MONITORING'[# of Days Out] &lt;= 30, "0-30 Days",
+        'TITLE MONITORING'[# of Days Out] &lt;= 60, "31-60 Days",
+        'TITLE MONITORING'[# of Days Out] &lt;= 90, "61-90 Days",
+        'TITLE MONITORING'[# of Days Out] &lt;= 120, "91-120 Days",
+        "120+ Days"
+    ),
+    BLANK ()
+)</code></pre></div></article>
       <article class="proj"><div><h3>Remarks that explain the backlog</h3></div><div><p>The pending table includes remarks, such as a block not listed in the title or a title not yet recorded in the property system, so each count comes with a reason.</p></div></article>
     </div>
   </section>
