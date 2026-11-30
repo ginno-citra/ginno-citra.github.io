@@ -2,10 +2,17 @@
 :root{
   --bg:#e8f7ec; --ink:#12302f; --muted:#1d5a35; --line:#8fd1a5;
   --teal:#15803d; --teal-dark:#14532d; --sand:#f08a24; --rust:#b53b0a; --white:#fff;
-  --mint:#e4f8ea; --cream:#d3f7e8; --deep:#14532d; --soft:#c9f2d6;
+  --mint:#e4f8ea; --deep:#14532d; --soft:#c9f2d6;
+  /* Neutral: a cool light gray that breaks up the green sections */
+  --neutral-top:#eceeed; --neutral-bottom:#f7f8f7; --neutral-line:#cdd2cf;
   --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
   --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
 }
+/* Colour roles
+   green  = structure and brand (header, hero, mint sections, links)
+   gray   = neutral rest sections (.cream / .neutral)
+   orange = the one action to take (primary buttons on dark backgrounds) and keyboard focus on dark
+   rust   = work in progress and keyboard focus on light backgrounds */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.6 var(--body)}
@@ -28,7 +35,7 @@ header.top a:focus-visible,.dark a:focus-visible,.herobg a:focus-visible{outline
 .herobg{position:relative;overflow:hidden;background:linear-gradient(135deg,#0e3d21,#14532d,#187a44,#14532d,#0e3d21);background-size:300% 300%;animation:drift 18s ease-in-out infinite;color:var(--white)}
 .herobg::before,.herobg::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none}
 .herobg::before{width:22rem;height:22rem;background:#22a05b;opacity:.35;top:-6rem;right:-4rem;animation:float1 14s ease-in-out infinite}
-.herobg::after{width:18rem;height:18rem;background:#f08a24;opacity:.15;bottom:-7rem;left:30%;animation:float2 17s ease-in-out infinite}
+.herobg::after{width:18rem;height:18rem;background:#3ccf80;opacity:.14;bottom:-7rem;left:30%;animation:float2 17s ease-in-out infinite}
 .herobg .hero,.herobg .pagehero{position:relative;z-index:1}
 
 /* Hero (homepage) and page hero (case studies) */
@@ -52,6 +59,7 @@ header.top a:focus-visible,.dark a:focus-visible,.herobg a:focus-visible{outline
 .btn.primary:hover{background:var(--teal-dark);border-color:var(--teal-dark)}
 .btn.ghost{color:var(--teal-dark)}
 .btn.ghost:hover{background:#c3e8cf}
+/* Orange is reserved for the primary action on dark backgrounds */
 .dark .btn.primary,.herobg .btn.primary{background:var(--sand);border-color:var(--sand);color:#2b1400}
 .dark .btn.primary:hover,.herobg .btn.primary:hover{background:#f7a24f;border-color:#f7a24f}
 .dark .btn.ghost,.herobg .btn.ghost{color:var(--white);border-color:var(--soft)}
@@ -60,7 +68,9 @@ header.top a:focus-visible,.dark a:focus-visible,.herobg a:focus-visible{outline
 /* Sections */
 section{padding:3.5rem 0}
 section.mint{background:linear-gradient(180deg,#bdeccb 0%,#e4f8ea 100%)}
-section.cream{background:linear-gradient(180deg,#a6ebd2 0%,#d3f7e8 100%);--line:#7fcfb2}
+/* .cream is kept as the class name used in the HTML; it is now the neutral gray section.
+   .neutral is an alias for new sections. */
+section.cream,section.neutral{background:linear-gradient(180deg,var(--neutral-top) 0%,var(--neutral-bottom) 100%);--line:var(--neutral-line)}
 section.dark{background:linear-gradient(135deg,#14532d,#187a44,#14532d);background-size:300% 300%;animation:drift 20s ease-in-out infinite;color:var(--white)}
 h2{font:700 1.75rem/1.2 var(--head);margin:0 0 .5rem;letter-spacing:-.01em}
 .lede{color:var(--muted);max-width:38rem;margin:0 0 2rem}
@@ -86,7 +96,6 @@ h2{font:700 1.75rem/1.2 var(--head);margin:0 0 .5rem;letter-spacing:-.01em}
 /* Skills */
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.5rem 2.5rem;margin:0;padding:0;list-style:none}
 .skills li{border-left:4px solid var(--teal);padding:.75rem 1rem;border-radius:0 8px 8px 0;transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease,border-left-width .2s ease,padding-left .2s ease;cursor:default}
-.skills li:nth-child(even){border-left-color:var(--sand)}
 .skills li:hover{transform:translateY(-4px);background:rgba(255,255,255,.85);box-shadow:0 8px 20px rgba(20,83,45,.18);border-left-width:10px;padding-left:calc(1rem - 6px)}
 .skills li:hover strong{color:var(--teal)}
 .skills strong{display:block;font-family:var(--head)}
