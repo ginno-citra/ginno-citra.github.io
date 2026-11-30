@@ -26,7 +26,7 @@
       <h1>Email delivery monitoring</h1>
       <p>A Power BI report that tracks billing invoice and official receipt emails, showing which messages were delivered and which failed. A masked-email version is used at work, and this page also shows a variant with dynamic row-level security, so each manager sees only their own projects.</p>
       <div class="meta">
-        <span><strong>Tools:</strong> Power BI, DAX, Row-level security, Excel</span>
+        <span><strong>Tools:</strong> Power BI, Power Query, DAX, Row-level security, Excel</span>
         <span><strong>Data:</strong> Anonymized email log</span>
       </div>
     </div>
@@ -45,19 +45,28 @@
     <div class="wrap">
       <h2>Two versions</h2>
       <p>This page covers two versions of the same report. Both use anonymized data with fake names and emails, and the sample has 22 projects.</p>
-      <p><strong>The version used at work.</strong> Billers, accounting supervisors and accounting managers use it. The report is shared with Publish to web, which doesn't support row-level security, so recipient email addresses are masked in the report instead. A View Full Email Details button links to SharePoint, where each project has its own Excel file with the exact addresses. Project names and counts are fine for everyone to see. Only the addresses needed protecting.</p>
+      <p><strong>The version used at work.</strong> Billers, accounting supervisors and accounting managers use it. Recipient email addresses are masked in the report, and a View Full Email Details button links to SharePoint, where each project has its own Excel file with the exact addresses.</p>
       <figure class="shot"><span class="ph">Work version, rebuilt with anonymized data: masked recipient addresses, KPI cards, email log, daily volume and failed emails by project, with a View Full Email Details button.</span><img src="assets/email-work-version.png" alt="Email delivery monitoring dashboard with masked recipient emails, KPI cards, a View Full Email Details button, daily volume and failed emails by project" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
       <p class="cap">The version used at work, rebuilt with anonymized data. Recipient addresses are masked, and the button links to the full details.</p>
       <p><strong>The result at work:</strong> billers no longer have to request the Excel file every month. The dashboard and the Excel file for their own projects are already available to view.</p>
-      <p>The masking is a DAX calculated column on the Email Logs table. It keeps the first character, replaces the rest of the name with three asterisks, and keeps everything from the @ onward, so the domain stays readable:</p>
-<pre class="code" tabindex="0"><code>Masked Email =
-VAR EmailAddress = [Recipient Email Address]
-VAR AtPos = SEARCH ( "@", EmailAddress, 1 )
-RETURN
-    LEFT ( EmailAddress, 1 ) &amp; "***"
-        &amp; MID ( EmailAddress, AtPos, LEN ( EmailAddress ) )</code></pre>
-      <p>The email log table in the report shows this column instead of the original address. The original column is still in the model, so this masking protects what people see on screen, not the underlying data.</p>
-      <p><strong>This portfolio version.</strong> Publish to web can't use row-level security, which is why the work version masks addresses instead. I built this version to show how RLS would work for signed-in viewers: dynamic row-level security, tested in Power BI Desktop with View as.</p>
+      <p>The masking is done in Power Query, before the data loads. A custom column keeps the first character, replaces the rest of the name with three asterisks, and keeps everything from the @ onward, so the domain stays readable. A blank address, or one with no @, becomes three asterisks, so the step never errors:</p>
+<pre class="code" tabindex="0"><code>= Table.AddColumn(
+    #"Sorted Rows",
+    "Masked Email",
+    each
+        if [Recipient Email Address] = null
+            or not Text.Contains([Recipient Email Address], "@")
+        then "***"
+        else Text.Start([Recipient Email Address], 1) &amp; "***"
+            &amp; Text.Middle(
+                [Recipient Email Address],
+                Text.PositionOf([Recipient Email Address], "@")
+            )
+)</code></pre>
+      <figure class="shot"><span class="ph">The Masked Email custom column in the Power Query formula bar.</span><a href="assets/email-masking-powerquery.png" target="_blank" rel="noopener"><img src="assets/email-masking-powerquery.png" alt="Power Query formula bar showing the Masked Email custom column that keeps the first character, three asterisks and everything from the @ onward" onload="this.closest('figure').classList.add('ok')" onerror="this.remove()"></a></figure>
+      <p class="cap">The same step in the Power Query formula bar. Click the image to see it full size.</p>
+      <p>Right after this step, the original Recipient Email Address column is removed in Power Query. The full address never loads into the model, so it is not in the published report at all, not even as a hidden column. The report shows only the Masked Email column. Exact addresses stay in the per-project Excel files on SharePoint, for the people who have access to them.</p>
+      <p><strong>This portfolio version.</strong> Without Premium capacity, viewing a report with row-level security in the Power BI Service needs a license for each viewer, so the work version doesn't use it. I built this version to show how that security would work: dynamic row-level security, tested in Power BI Desktop with View as.</p>
     </div>
   </section>
 
@@ -127,7 +136,7 @@ DISTINCTCOUNT ( 'Project Dimension'[Project] )</code></pre>
       <h2>Design decisions</h2>
       <p class="lede">Each decision below answers a real question about who should see what.</p>
       <article class="proj"><div><h3>Security in the model, not the slicers</h3></div><div><p>Slicers only change what a user looks at. Row-level security changes what they are allowed to see, so restricted users can't reach other projects' emails.</p></div></article>
-      <article class="proj"><div><h3>Masked addresses, details in per-project files</h3></div><div><p>In the work version, the report shows only the first letter of each recipient address (r***@example.com), so the overview can be shared widely. A View Full Email Details button links to SharePoint, where each project has its own Excel file with the exact addresses. The version on this page solves the same &ldquo;who sees what&rdquo; problem with row-level security, which needs signed-in viewers and so can't be used with Publish to web. I chose Publish to web knowing its limits: anyone with the link can open the report, so only data that is fine to share, such as project names and counts, is in it, and the addresses are masked.</p></div></article>
+      <article class="proj"><div><h3>Masked addresses, details in per-project files</h3></div><div><p>In the work version, the report shows only the first letter of each recipient address (r***@example.com), so the overview can be shared widely. The masking happens in Power Query, before the data loads, so the full address never enters the report. A View Full Email Details button links to SharePoint, where each project has its own Excel file with the exact addresses. The version on this page solves the same &ldquo;who sees what&rdquo; problem in a different way, with row-level security, which without Premium capacity needs a license for every viewer.</p></div></article>
       <article class="proj"><div><h3>Coverage and refresh time in the header</h3></div><div><p>The header shows the data coverage dates, the number of projects covered and when the report was last refreshed, so readers know how current the numbers are.</p></div></article>
       <article class="proj"><div><h3>Show who is signed in</h3></div><div><p>The Current User and Projects Accessible cards tell each person which account they are viewing as and how many projects that covers, which makes the restriction easy to understand and to check.</p></div></article>
       <article class="proj"><div><h3>Failed rate next to volume</h3></div><div><p>The daily chart plots the failed rate as a line over the email volume, so a spike in failures is visible even on days with fewer emails.</p></div></article>
