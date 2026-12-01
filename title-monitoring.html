@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Title Monitoring Dashboard | Power BI | Ginno Citra</title>
-<meta name="description" content="Power BI dashboard that tracks where each title is, which are released or overdue, and whether the property system is up to date.">
+<title>VPN Password Expiry Reminders | Power Automate | Ginno Citra</title>
+<meta name="description" content="Scheduled Power Automate flow that checks VPN users every day, warns them before their password expires and notifies them once it has.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ginno Citra">
-<meta property="og:title" content="Title Monitoring Dashboard | Power BI | Ginno Citra">
-<meta property="og:description" content="Power BI dashboard that tracks where each title is, which are released or overdue, and whether the property system is up to date.">
+<meta property="og:title" content="VPN Password Expiry Reminders | Power Automate | Ginno Citra">
+<meta property="og:description" content="Scheduled Power Automate flow that checks VPN users every day, warns them before their password expires and notifies them once it has.">
 <meta property="og:image" content="https://ginno-citra.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -31,12 +31,12 @@
 <main>
   <div class="herobg">
     <div class="wrap pagehero">
-      <a class="back" href="index.html#powerbi">&larr; Back to projects</a>
-      <h1>Title monitoring dashboard</h1>
-      <p>A Power BI report that tracks where each title is, which ones have been released or are overdue, and whether the property system is up to date.</p>
+      <a class="back" href="index.html#automation">&larr; Back to projects</a>
+      <h1>VPN password expiry reminders</h1>
+      <p>A scheduled Power Automate flow that checks every VPN user each day, warns them before their password expires, and notifies them again once it has.</p>
       <div class="meta">
-        <span><strong>Tools:</strong> Power BI, DAX, Power Query, Smartsheet, Excel</span>
-        <span><strong>Data:</strong> Anonymized title records</span>
+        <span><strong>Tools:</strong> Power Automate, Excel, Outlook</span>
+        <span><strong>Screenshots:</strong> Sample data only</span>
       </div>
     </div>
   </div>
@@ -44,83 +44,68 @@
   <section class="mint body">
     <div class="wrap">
       <h2>The problem</h2>
-      <p>Titles move in and out of the vault, and every movement needs to be recorded. The team needs to know where each title is, which have been released, which are overdue, and whether the property system matches what has actually happened. At work the dashboard tracks about 900 titles, with more coming, and Finance manages it. The screenshots on this page use anonymized sample data, so their counts are different.</p>
-      <p><strong>The result at work:</strong> the dashboard replaces manual checking of the title records. Finance, who are also the custodian of the titles, used to check them by hand, and can now see where each title is and which are overdue without going through them one by one.</p>
-      <p><strong>A few terms.</strong> A TCT is a Transfer Certificate of Title, the document that proves who owns a piece of land. The vault is where the physical titles are kept. The property system is the system where each title's status should also be recorded.</p>
-      <figure class="shot"><span class="ph">Dashboard overview showing title-monitoring KPIs, including titles in the vault, property system completion, released titles and overdue titles, alongside the movement reconciliation, pending-recording summary and title-level details.</span><a href="assets/title-monitoring-dashboard.png" target="_blank" rel="noopener"><img src="assets/title-monitoring-dashboard.png" alt="Title Monitoring Power BI dashboard with KPI cards, a title movement reconciliation, a pending recording table and a title detail table" onload="this.closest('figure').classList.add('ok')" onerror="this.remove()"></a></figure>
-      <p class="cap">The full dashboard with sample data. Click the image to see it full size.</p>
+      <p>VPN passwords expire on a schedule, and users need a reminder before that happens. Chasing each user by hand is repetitive, so this flow does it automatically and keeps a record of every notice in the user list. At work it runs every day and covers around 190 employees, and the IS Team updates the Excel user list weekly. The screenshots on this page use sample data.</p>
+      <p><strong>The result at work:</strong> users are warned about an expiring VPN password automatically, so nobody has to chase them by hand.</p>
+      <figure class="shot"><span class="ph">Workflow Overview: Shows the daily recurrence trigger, Excel user-list retrieval, per-user loop, and conditions for upcoming or expired passwords.</span><a href="assets/vpn-expiry-flow.png" target="_blank" rel="noopener"><img src="assets/vpn-expiry-flow.png" alt="Power Automate flow with a daily recurrence, an Excel user list, a loop and conditions for expiring and expired passwords" onload="this.closest('figure').classList.add('ok')" onerror="this.remove()"></a></figure>
+      <p class="cap">The complete workflow: a daily check, a loop through the VPN user list, and separate paths for passwords nearing expiry or already expired. Click the image to view it full size.</p>
     </div>
   </section>
 
-  <section class="cream">
+  <section class="cream body">
     <div class="wrap">
-      <h2>What the dashboard shows</h2>
-      <article class="proj"><div><h3>KPI cards</h3></div><div><p>Titles in vault, property system completion, released titles and overdue titles, so the main numbers are visible at a glance.</p></div></article>
-      <article class="proj"><div><h3>Title movement reconciliation</h3></div><div><p>By physical location, it shows the initial title count, new titles, permanent and temporary releases, returned titles and the titles now in the vault.</p></div></article>
-      <article class="proj"><div><h3>Projects pending recording</h3></div><div><p>The number of pending titles for each project, with remarks that explain what is holding each group up.</p></div></article>
-      <article class="proj"><div><h3>Title detail</h3></div><div><p>Every title with its project, TCT number, registered owner, lot, status, aging, release date, who it was released to and the purpose.</p></div></article>
-      <article class="proj"><div><h3>Data source</h3></div><div><p>At work, the team tracks the titles in Smartsheet, and the dashboard connects to that sheet and reads from it. The number of days out is calculated in Smartsheet itself, and it stops once a return date is entered, so the dashboard receives it as a ready column. For this page, I exported the sheet to Excel, anonymized the records there, and connected the report to that file.</p></div></article>
-      <article class="proj"><div><h3>Slicers</h3></div><div><p>An as-of date, plus filters for project, status and aging, with a reset button to clear them.</p></div></article>
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>It runs every day.</strong> A scheduled trigger starts the flow once a day, so nobody has to remember to run it.</li>
+        <li><strong>It reads the user list.</strong> The flow pulls the VPN users from an Excel table.</li>
+        <li><strong>It checks each user.</strong> A loop goes through every row and calculates how many days are left before that user's password expires.</li>
+        <li><strong>It warns users in time.</strong> If the password expires in 3 days or less, which is the IS Team's policy, the user gets a reminder email every day until the password expires, and the Password Notification Remarks column is updated.</li>
+        <li><strong>It flags expired passwords.</strong> On the day the password expires, the user gets one expired-password email, and the same column records it. To get back in, the user requests an access reset.</li>
+        <li><strong>Everyone else is left alone.</strong> If neither case applies, a "No action needed" step marks the branch as intentionally empty.</li>
+      </ol>
     </div>
   </section>
 
   <section class="mint body">
     <div class="wrap">
-      <h2>Filtering to overdue titles</h2>
-      <p>The slicers filter every visual on the page. Here the dashboard is filtered to titles temporarily released to Operations that are 61&ndash;90 days out. Released Titles and Overdue Titles both show 6, and the table lists exactly those six titles.</p>
-      <figure class="shot"><span class="ph">Filtered dashboard view showing titles temporarily released to Operations with an aging range of 61–90 days. The KPI cards show 6 released titles and 6 overdue titles, with the detail table displaying the matching six records.</span><a href="assets/title-monitoring-filtered.png" target="_blank" rel="noopener"><img src="assets/title-monitoring-filtered.png" alt="Title Monitoring dashboard filtered to titles temporarily released to Operations that are 61 to 90 days out" onload="this.closest('figure').classList.add('ok')" onerror="this.remove()"></a></figure>
-      <p class="cap">Status: Temporary Release to Operations. Aging: 61-90 Days. The cards, reconciliation and detail table all follow the slicers.</p>
+      <h2>Notification emails</h2>
+      <p>There is one email for passwords that are about to expire and another for passwords that already have.</p>
+      <figure class="shot"><span class="ph">Upcoming Expiry Reminder: Shows the email sent to a VPN user when their password is due to expire within three days.</span><img src="assets/vpn-expiry-email-reminder.png" alt="Sample VPN password reminder email" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
+      <p class="cap">Upcoming expiry: sent when a password expires in 3 days or less, giving the user time to update it.</p>
+      <figure class="shot"><span class="ph">Expired Password Notification: Shows the email sent to a VPN user after their password expiry date has passed.</span><img src="assets/vpn-expiry-email-expired.png" alt="Sample VPN expired password email" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
+      <p class="cap">Expired password: notifies the user that the expiry date has passed and that they need to request an access reset.</p>
     </div>
   </section>
 
-  <section class="cream">
+  <section class="cream body">
+    <div class="wrap">
+      <h2>Run history</h2>
+      <p>The flow is scheduled to run every day. These are two test runs with sample data, and both succeeded.</p>
+      <figure class="shot"><span class="ph">Successful Test Runs: Shows two completed Power Automate test runs, confirming the scheduled flow executed successfully with sample data.</span><img src="assets/vpn-expiry-run-history.png" alt="Power Automate run history showing two successful test runs" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
+      <p class="cap">Run history: two successful test runs using sample data.</p>
+    </div>
+  </section>
+
+  <section class="mint">
     <div class="wrap">
       <h2>Design decisions</h2>
-      <p class="lede">Each decision below answers a real question about how the numbers should be read.</p>
-      <article class="proj"><div><h3>What counts as overdue</h3></div><div><p>A title is overdue when it was temporarily released to Sales or Operations, has not been returned to the custodian, and has been out for more than 60 days. This keeps the overdue count focused on titles that should have come back.</p>
-<p>In Smartsheet the status is picked from a dropdown list that includes a temporary release to Sales or to Operations, so the measure only needs to look for the word &ldquo;Temporary&rdquo;. Smartsheet counts the days out and stops counting once a return date is entered, even if the status has not been changed yet, so a returned title drops out of the count.</p>
-<p>The Overdue Titles measure counts the titles whose TCT Status contains the word &ldquo;Temporary&rdquo; and that have been out for more than 60 days:</p>
-<pre class="code" tabindex="0"><code>Overdue Titles =
-CALCULATE (
-    COUNTROWS ( 'TITLE MONITORING' ),
-    FILTER (
-        'TITLE MONITORING',
-        CONTAINSSTRING ( 'TITLE MONITORING'[TCT Status], "Temporary" )
-            &amp;&amp; 'TITLE MONITORING'[# of Days Out] &gt; 60
-    )
-)</code></pre></div></article>
-      <article class="proj"><div><h3>Releases shown as negatives</h3></div><div><p>Permanent and temporary releases appear as negative numbers, so the reconciliation reads like a running balance and the drop in total titles is easy to see. In the sample data, 980 + 11 &minus; 25 &minus; 26 + 1 = 941 titles in the vault.</p></div></article>
-      <article class="proj"><div><h3>Counting titles in the vault</h3></div><div><p>The Titles In Vault KPI counts the titles whose status is &ldquo;Title in Custody&rdquo; and adds the returned titles, because a title that has come back is in the vault again even though its status has changed.</p>
-<pre class="code" tabindex="0"><code>Titles In Vault =
-CALCULATE ( [Total Titles], 'TITLE MONITORING'[TCT Status] = "Title in Custody" )
-    + [Returned]</code></pre></div></article>
-      <article class="proj"><div><h3>Statuses matched by their wording</h3></div><div><p>The release and overdue measures look for words such as &ldquo;temporary&rdquo; and &ldquo;permanent&rdquo; in the status instead of using a fixed list, so new status names still land in the right column. The vault count is the exception: it uses the exact status &ldquo;Title in Custody&rdquo;. Because people pick the status from a dropdown in Smartsheet, the wording stays consistent and the match is reliable. The Aging Bucket column below uses the same idea.</p></div></article>
-      <article class="proj"><div><h3>Aging for temporary releases</h3></div><div><p>Days out are grouped into 0&ndash;30, 31&ndash;60, 61&ndash;90, 91&ndash;120 and 120+ days, and the Aging slicer filters by those groups. Only titles on temporary release get a bucket.</p>
-<p>It is a calculated column. CONTAINSSTRING checks whether the TCT Status contains the word &ldquo;Temporary&rdquo;, so any temporary status qualifies. The # of Days Out column is calculated in Smartsheet, not in Power BI. For those titles, SWITCH checks the number of days out from the shortest range to the longest, and every other title gets a blank bucket.</p>
-<pre class="code" tabindex="0"><code>Aging Bucket =
-IF (
-    CONTAINSSTRING ( 'TITLE MONITORING'[TCT Status], "Temporary" ),
-    SWITCH (
-        TRUE (),
-        'TITLE MONITORING'[# of Days Out] &lt;= 30, "0-30 Days",
-        'TITLE MONITORING'[# of Days Out] &lt;= 60, "31-60 Days",
-        'TITLE MONITORING'[# of Days Out] &lt;= 90, "61-90 Days",
-        'TITLE MONITORING'[# of Days Out] &lt;= 120, "91-120 Days",
-        "120+ Days"
-    ),
-    BLANK ()
-)</code></pre></div></article>
-      <article class="proj"><div><h3>Remarks that explain the backlog</h3></div><div><p>The pending table includes remarks, such as a block not listed in the title or a title not yet recorded in the property system, so each count comes with a reason.</p></div></article>
+      <p class="lede">Each decision below answers a real question about how reminders should work.</p>
+      <article class="proj"><div><h3>Days left calculated in the flow</h3></div><div><p>The number of days left is worked out inside the flow each time it runs, so every decision is based on today's date.</p></div></article>
+      <article class="proj"><div><h3>A 3-day warning, set by policy</h3></div><div><p>The warning starts 3 days before expiry because that is the IS Team's policy. Users get a reminder each day until the password expires. The flow runs every day, including weekends, so a reminder is never skipped.</p></div></article>
+      <article class="proj"><div><h3>Two stages of notice</h3></div><div><p>Users get an early warning when 3 days or fewer remain, and a separate message once the password has expired, so each email says exactly what the user needs to do.</p></div></article>
+      <article class="proj"><div><h3>One expired notice, on the day</h3></div><div><p>The expired-password email goes out once, on the day the password expires, so users get one clear message instead of a daily repeat. Once access has expired, the user requests an access reset to get back in.</p></div></article>
+      <article class="proj"><div><h3>A record of every notice</h3></div><div><p>Both notice paths update the Password Notification Remarks column, so the sheet shows which notice each user has received.</p></div></article>
+      <article class="proj"><div><h3>A visible "No action needed" branch</h3></div><div><p>Users with plenty of time left are left alone, and the labeled step makes it clear the empty path is deliberate, not a missing step.</p></div></article>
+      <article class="proj"><div><h3>It depends on the weekly list</h3></div><div><p>The flow only knows what is in the Excel list. If a user changes their password between the IS Team's weekly updates, they may still get a reminder or an expired-password email until the list is updated, so the emails tell users to ignore the notice if they have already changed their password. The IS Team also checks for new employees and adds them to the list, so they are covered too.</p></div></article>
     </div>
   </section>
 
   <section class="dark contact">
     <div class="wrap">
       <h2>Want to see more?</h2>
-      <p>I'm happy to walk through how the model and measures work.</p>
+      <p>I'm happy to walk through how the flow is built.</p>
       <div class="btns">
         <a class="btn primary" href="index.html#contact">Get in touch</a>
-        <a class="btn ghost" href="index.html#powerbi">Back to projects</a>
+        <a class="btn ghost" href="index.html#automation">Back to projects</a>
       </div>
     </div>
   </section>
