@@ -35,7 +35,7 @@
   <section class="mint body">
     <div class="wrap">
       <h2>The problem</h2>
-      <p>Some categories of IT request need an approver's go-ahead before work can start. This flow records every request, asks for approval only when the category requires it, and tells the requester the result, so nobody has to follow up by hand. It logs around 480 tickets a month.</p>
+      <p>Some categories of IT request need an approver's go-ahead before work can start. This flow records every request, asks for approval only when the category requires it, and tells the requester the result, so nobody has to follow up by hand. It is a rebuild for my portfolio, built and tested with sample data, and it does not run at work. It is modeled on the IT helpdesk at work, which handles around 480 tickets a month.</p>
       <figure class="shot"><span class="ph">Workflow Overview: Shows the Microsoft Forms trigger, ticket logging steps, approval condition, and approved or declined branches.</span><a href="assets/ticket-approval-flow.png" target="_blank" rel="noopener"><img src="assets/ticket-approval-flow.png" alt="Power Automate flow with a Forms trigger, Excel steps, an approval condition and approved and declined branches" onload="this.closest('figure').classList.add('ok')" onerror="this.remove()"></a></figure>
       <p class="cap">The whole flow, from the form submission to the approved and declined outcomes. Click the image to see it full size.</p>
     </div>
@@ -89,10 +89,10 @@
 
   <section class="mint body">
     <div class="wrap">
-      <h2>Tested and running</h2>
-      <p>I tested every path: no approval needed, approved and declined.</p>
+      <h2>Tested with sample data</h2>
+      <p>I tested every path: no approval needed, approved and declined. The run history below is from those tests.</p>
       <figure class="shot"><span class="ph">Flow Run History: Shows successful Power Automate test runs for the no-approval, approved, and declined scenarios.</span><img src="assets/ticket-approval-run-history.png" alt="Power Automate run history showing successful runs" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
-      <p class="cap">Run history showing successful runs.</p>
+      <p class="cap">Run history showing successful test runs.</p>
     </div>
   </section>
 
@@ -102,7 +102,9 @@
       <p class="lede">Each decision below answers a real question about how requests should be handled.</p>
       <article class="proj"><div><h3>Approval only when the category needs it</h3></div><div><p>Requests that don't need approval go straight through, and only the categories that do are sent to an approver.</p></div></article>
       <article class="proj"><div><h3>Ask for the approver in the form</h3></div><div><p>The form branches by category and asks for the approver's email address only when approval is needed, so requesters aren't asked for details that don't apply to them.</p></div></article>
-      <article class="proj"><div><h3>Ticket numbers from the ticket list</h3></div><div><p>Each ticket gets the next number in sequence, based on the tickets already logged in Excel, so every request has its own reference.</p></div></article>
+      <article class="proj"><div><h3>Ticket numbers from the ticket list</h3></div><div><p>Each ticket gets the next number in sequence, based on the tickets already logged in Excel, so every request has its own reference.</p>
+<p>The limit is that the number is the row count plus one. Two requests submitted at the same moment could receive the same number, and deleting a row could repeat one. This hasn't happened in my tests. For heavy use, I would take the number from a SharePoint list item ID instead, which the system assigns and never repeats.</p></div></article>
+      <article class="proj"><div><h3>Waiting for the approver</h3></div><div><p>The flow waits until the approver answers, and the ticket stays Pending in the meantime. There is no reminder or timeout, so a request nobody answers would wait. A reminder after a few days, or a move to a backup approver, is what I would add next.</p></div></article>
       <article class="proj"><div><h3>Every outcome is recorded and communicated</h3></div><div><p>Approved and declined requests both update the Excel row and send an email, so the sheet matches what happened and the requester is never left waiting. The IT team isn't the approver, so the decline email sends questions about the decision to the approver.</p></div></article>
     </div>
   </section>
