@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Title Monitoring Dashboard | Power BI | Ginno Citra</title>
 <meta name="description" content="Power BI dashboard that tracks where each title is, which are released or overdue, and whether the property system is up to date.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ginno Citra">
+<meta property="og:title" content="Title Monitoring Dashboard | Power BI | Ginno Citra">
+<meta property="og:description" content="Power BI dashboard that tracks where each title is, which are released or overdue, and whether the property system is up to date.">
+<meta property="og:image" content="https://ginno-citra.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ginno Citra, Power BI Developer: business intelligence and automation">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,7 +59,7 @@
       <article class="proj"><div><h3>Title movement reconciliation</h3></div><div><p>By physical location, it shows the initial title count, new titles, permanent and temporary releases, returned titles and the titles now in the vault.</p></div></article>
       <article class="proj"><div><h3>Projects pending recording</h3></div><div><p>The number of pending titles for each project, with remarks that explain what is holding each group up.</p></div></article>
       <article class="proj"><div><h3>Title detail</h3></div><div><p>Every title with its project, TCT number, registered owner, lot, status, aging, release date, who it was released to and the purpose.</p></div></article>
-      <article class="proj"><div><h3>Data source</h3></div><div><p>At work, the team tracks the titles in Smartsheet, and the dashboard connects to that sheet and reads from it. The number of days out is calculated in Smartsheet itself, and the column shows blank once a return date is entered, so the dashboard receives it as a ready column. For this page, I exported the sheet to Excel, anonymized the records there, and connected the report to that file.</p></div></article>
+      <article class="proj"><div><h3>Data source</h3></div><div><p>At work, the team tracks the titles in Smartsheet, and the dashboard connects to that sheet and reads from it. The number of days out is calculated in Smartsheet itself, and it stops once a return date is entered, so the dashboard receives it as a ready column. For this page, I exported the sheet to Excel, anonymized the records there, and connected the report to that file.</p></div></article>
       <article class="proj"><div><h3>Slicers</h3></div><div><p>An as-of date, plus filters for project, status and aging, with a reset button to clear them.</p></div></article>
     </div>
   </section>
@@ -69,7 +78,7 @@
       <h2>Design decisions</h2>
       <p class="lede">Each decision below answers a real question about how the numbers should be read.</p>
       <article class="proj"><div><h3>What counts as overdue</h3></div><div><p>A title is overdue when it was temporarily released to Sales or Operations, has not been returned to the custodian, and has been out for more than 60 days. This keeps the overdue count focused on titles that should have come back.</p>
-<p>In Smartsheet the status is picked from a dropdown list that includes a temporary release to Sales or to Operations, so the measure only needs to look for the word &ldquo;Temporary&rdquo;. Smartsheet counts the days out, and once a return date is entered the days-out column shows blank, so the title leaves the overdue count even if the status has not been changed yet.</p>
+<p>In Smartsheet the status is picked from a dropdown list that includes a temporary release to Sales or to Operations, so the measure only needs to look for the word &ldquo;Temporary&rdquo;. Smartsheet counts the days out and stops counting once a return date is entered, even if the status has not been changed yet, so a returned title drops out of the count.</p>
 <p>The Overdue Titles measure counts the titles whose TCT Status contains the word &ldquo;Temporary&rdquo; and that have been out for more than 60 days:</p>
 <pre class="code" tabindex="0"><code>Overdue Titles =
 CALCULATE (
