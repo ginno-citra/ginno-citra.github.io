@@ -61,8 +61,8 @@
     <div class="wrap">
       <h2>What the dashboard found</h2>
       <p class="lede">Each question below is one the report was built to answer, with what it found and what I would look at next.</p>
-      <article class="proj"><div><h3>Where are sales strong but margins weak?</h3></div><div><p><strong>Furniture.</strong> It generates strong sales, but its profit margin is only 2.5%, against 12.5% for the business overall. That is 10 points below the business average.</p><p><em>Next step:</em> break Furniture down by sub-category and discount level to see where the margin is lost.</p></div></article>
-      <article class="proj"><div><h3>Which products cause the largest losses?</h3></div><div><p>The <strong>Zebra GK420t printer</strong> is one of the largest loss drivers in the dataset.</p><p><em>Next step:</em> compare its price, discount and cost with similar products to see whether the loss comes from pricing or from cost.</p></div></article>
+      <article class="proj"><div><h3>Where are sales strong but margins weak?</h3></div><div><p><strong>Furniture.</strong> It generates strong sales, but its profit margin is only 2.5%, against 12.5% for the business overall. That is 10 points below the business average.</p><p>The product page points to Tables. Three sub-categories are below zero, and Tables is by far the largest drop. At least three of the ten largest product losses are tables (two conference tables and a round table, about $6K together).</p><p><em>Next step:</em> check the discount level on those tables to see where the margin is lost.</p></div></article>
+      <article class="proj"><div><h3>Which products cause the largest losses?</h3></div><div><p>The <strong>Cubify CubeX 3D Printer Double Head Print</strong> accounts for the single largest product loss, about $8.9K. The next two are the <strong>Lexmark MX611dhe Monochrome Laser Printer</strong> (about $4.6K) and the <strong>Cubify CubeX 3D Printer Triple Head Print</strong> (about $3.8K).</p><p><em>Next step:</em> compare their price, discount and cost with similar products to see whether the losses come from pricing, returns or discounting.</p></div></article>
       <article class="proj"><div><h3>Which region performs best?</h3></div><div><p>The <strong>West</strong> leads in both sales and profit.</p><p><em>Next step:</em> check whether the West's lead comes from its product mix or from larger orders, so the other regions know what to copy.</p></div></article>
       <article class="proj"><div><h3>Who are the top customers?</h3></div><div><p><strong>Sean Miller</strong> and <strong>Tamara Chand</strong> are the top customers.</p><p><em>Next step:</em> check whether those customers are also profitable, because a large customer with a low margin can be a cost rather than a gain.</p></div></article>
     </div>
@@ -78,9 +78,9 @@
       <p class="cap">High-level KPIs, sales trends and profit trends.</p>
 
       <h3 class="sub">Product Performance</h3>
-      <p>Top products by sales and profit, loss-making products, and sales versus profit.</p>
-      <figure class="shot"><span class="ph">Product Performance: product profitability, top performers and loss drivers.</span><img src="assets/product-performance.png" alt="Product Performance page of the Superstore Power BI dashboard" width="1280" height="720" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
-      <p class="cap">Product profitability, top performers and loss drivers.</p>
+      <p>The ten products with the largest losses, the ten with the highest profit, and profit by sub-category, sorted so the loss-making sub-categories stand out.</p>
+      <figure class="shot"><span class="ph">Product Performance: largest product losses, top products by profit and profit by sub-category.</span><img src="assets/product-performance.png" alt="Product Performance page of the Superstore Power BI dashboard, with the ten largest product losses, the ten most profitable products and profit for every sub-category" width="1062" height="717" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
+      <p class="cap">The ten largest product losses, the ten most profitable products, and profit for every sub-category in one sorted chart.</p>
 
       <h3 class="sub">Customer &amp; Regional Analysis</h3>
       <p>Regional sales and profit, top customers, and geographic performance.</p>
@@ -91,30 +91,35 @@
 
   <section class="cream body">
     <div class="wrap">
-      <h2>The DAX behind it</h2>
+      <h2>The data model</h2>
+      <p>The model has one fact table, Sales_Data, and a date table, Date_Table, with Date, Month, Month Number, Quarter and Year columns. The relationship is one-to-many and filters in one direction, from the date table to the sales data, so the year, quarter and month slicers and the trend charts all follow the same set of dates.</p>
+      <figure class="shot"><span class="ph">Power BI model view: Sales_Data connected to Date_Table.</span><a href="assets/superstore-data-model.png" target="_blank" rel="noopener"><img src="assets/superstore-data-model.png" alt="Power BI model view showing the Sales_Data table connected to the Date_Table by a one-to-many relationship that filters from the date table to the sales data" width="712" height="417" onload="this.closest('figure').classList.add('ok')" onerror="this.remove()"></a></figure>
+      <p class="cap">Model view with partial field lists shown. Click the image to see it full size.</p>
+
+      <h2 style="margin-top:2.5rem">The DAX behind it</h2>
       <p>The headline numbers come from a few base measures, and the margin measures build on them. Everything else in the report reuses these, so a number means the same thing on every page.</p>
 
       <h3 class="sub">Base measures</h3>
       <p>Total Orders counts unique Order IDs, not rows, because one order can have several line items and counting rows would overstate it. Profit Margin uses DIVIDE, which returns a blank instead of an error when a filter leaves no sales:</p>
-<pre class="code" tabindex="0"><code>Total Sales = SUM ( Orders[Sales] )
+<pre class="code" tabindex="0"><code>Total Sales = SUM ( Sales_Data[Sales] )
 
-Total Profit = SUM ( Orders[Profit] )
+Total Profit = SUM ( Sales_Data[Profit] )
 
-Total Orders = DISTINCTCOUNT ( Orders[Order ID] )
+Total Orders = DISTINCTCOUNT ( Sales_Data[Order ID] )
 
 Profit Margin = DIVIDE ( [Total Profit], [Total Sales] )</code></pre>
 
       <h3 class="sub">Margin compared with the whole business</h3>
-      <p>Margin Gap shows how far a category, product or region sits from the business-wide margin. ALL removes every filter on the Orders table, so the second part is always the overall 12.5% and does not move when a slicer or visual filters the first part. Furniture shows a gap of about &minus;10 points:</p>
+      <p>Margin Gap shows how far a category, product or region sits from the business-wide margin. ALL removes every filter on the Sales_Data table, so the second part is always the overall 12.5% and does not move when a slicer or visual filters the first part. Furniture shows a gap of about &minus;10 points:</p>
 <pre class="code" tabindex="0"><code>Margin Gap =
 [Profit Margin]
-    - CALCULATE ( [Profit Margin], ALL ( Orders ) )</code></pre>
+    - CALCULATE ( [Profit Margin], ALL ( Sales_Data ) )</code></pre>
 
       <h3 class="sub">Counting loss-making products</h3>
       <p>Loss-Making Products evaluates Total Profit for each product and counts the ones below zero. VALUES gives the list of products in the current filter, so the count responds to category, region and segment slicers:</p>
 <pre class="code" tabindex="0"><code>Loss-Making Products =
 COUNTROWS (
-    FILTER ( VALUES ( Orders[Product Name] ), [Total Profit] &lt; 0 )
+    FILTER ( VALUES ( Sales_Data[Product Name] ), [Total Profit] &lt; 0 )
 )</code></pre>
     </div>
   </section>
@@ -126,6 +131,10 @@ COUNTROWS (
       <article class="proj"><div><h3>Margin, not just profit</h3></div><div><p>A category with large sales can show a large profit and still be weak. Showing margin next to profit makes a category like Furniture stand out even though its sales are strong.</p></div></article>
       <article class="proj"><div><h3>Headline numbers first</h3></div><div><p>The four KPI cards sit at the top of the first page, so a reader sees the overall picture before any breakdown and can judge each chart against it.</p></div></article>
       <article class="proj"><div><h3>One page per question</h3></div><div><p>The report splits into an overview, a product page and a customer and region page, so each page answers one set of questions instead of crowding everything onto one canvas.</p></div></article>
+      <article class="proj"><div><h3>A date table for time trends</h3></div><div><p>Trends use Date_Table instead of the raw order date, so year, quarter and month come from one shared set of columns and every page groups time the same way.</p></div></article>
+      <article class="proj"><div><h3>The loss chart ranks by profit</h3></div><div><p>The Top 10 Products with the Highest Loss chart uses a Bottom 10 filter on Sum of Profit, so it lists the ten products with the lowest total profit, biggest loss first. Ranking by profit, not by name or by sales, is what makes the chart show the real loss drivers. Data labels show the dollar loss on each bar.</p></div></article>
+      <article class="proj"><div><h3>Every sub-category visible, sorted</h3></div><div><p>Profit by Sub-Category is one wide column chart sorted from highest to lowest, so all the sub-categories fit without scrolling and the loss-making ones sit at the right edge, below the zero line, in the same red as the loss chart, where they are hard to miss.</p></div></article>
+      <article class="proj"><div><h3>An insight note that says what it is based on</h3></div><div><p>The note under the loss chart states that it is based on the full dataset with all filters cleared. A text box does not change when a slicer does, so saying what the sentence covers keeps it from being read as a result for the current selection.</p></div></article>
       <article class="proj"><div><h3>One definition per measure</h3></div><div><p>Margin, orders and the loss count are each defined once and reused, so the number on the overview matches the number on every other page.</p></div></article>
     </div>
   </section>
