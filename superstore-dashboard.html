@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Superstore Sales & Profit Analysis | Power BI</title>
 <meta name="description" content="Three-page Power BI dashboard on Superstore sample data that shows where sales are not turning into profit, by product, category and region.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ginno Citra">
+<meta property="og:title" content="Superstore Sales &amp; Profit Analysis | Power BI">
+<meta property="og:description" content="Three-page Power BI dashboard on Superstore sample data that shows where sales are not turning into profit, by product, category and region.">
+<meta property="og:image" content="https://ginno-citra.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ginno Citra, Power BI Developer: business intelligence and automation">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,9 +41,12 @@
     </div>
   </div>
 
-    <section class="mint body">
+  <section class="mint body">
     <div class="wrap">
-      <h2>Key metrics</h2>
+      <h2>The question</h2>
+      <p>Total sales can look healthy while some products and categories lose money. This report starts from profit margin, not just sales, so a reader can see where revenue is not turning into profit and which products, regions and customers are behind it.</p>
+
+      <h2 style="margin-top:2rem">Key metrics</h2>
       <p>The report opens with four headline numbers, so a reader sees the overall picture before looking at any breakdown.</p>
       <div class="metrics">
         <div class="metric"><strong>$2.30M</strong>Total Sales</div>
@@ -47,12 +59,12 @@
 
   <section class="cream">
     <div class="wrap">
-      <h2>What the dashboard shows</h2>
-      <p class="lede">Each question below is one the report was built to answer, with what it found.</p>
-      <article class="proj"><div><h3>Where are sales strong but margins weak?</h3></div><div><p><strong>Furniture.</strong> It generates strong sales, but its profit margin is only 2.5%, against 12.5% for the business overall.</p></div></article>
-      <article class="proj"><div><h3>Which products cause the largest losses?</h3></div><div><p>The <strong>Zebra GK420t printer</strong> is one of the largest loss drivers in the dataset.</p></div></article>
-      <article class="proj"><div><h3>Which region performs best?</h3></div><div><p>The <strong>West</strong> leads in both sales and profit.</p></div></article>
-      <article class="proj"><div><h3>Who are the top customers?</h3></div><div><p><strong>Sean Miller</strong> and <strong>Tamara Chand</strong> contribute significantly to revenue.</p></div></article>
+      <h2>What the dashboard found</h2>
+      <p class="lede">Each question below is one the report was built to answer, with what it found and what I would look at next.</p>
+      <article class="proj"><div><h3>Where are sales strong but margins weak?</h3></div><div><p><strong>Furniture.</strong> It generates strong sales, but its profit margin is only 2.5%, against 12.5% for the business overall. That is 10 points below the business average.</p><p><em>Next step:</em> break Furniture down by sub-category and discount level to see where the margin is lost.</p></div></article>
+      <article class="proj"><div><h3>Which products cause the largest losses?</h3></div><div><p>The <strong>Zebra GK420t printer</strong> is one of the largest loss drivers in the dataset.</p><p><em>Next step:</em> compare its price, discount and cost with similar products to see whether the loss comes from pricing or from cost.</p></div></article>
+      <article class="proj"><div><h3>Which region performs best?</h3></div><div><p>The <strong>West</strong> leads in both sales and profit.</p><p><em>Next step:</em> check whether the West's lead comes from its product mix or from larger orders, so the other regions know what to copy.</p></div></article>
+      <article class="proj"><div><h3>Who are the top customers?</h3></div><div><p><strong>Sean Miller</strong> and <strong>Tamara Chand</strong> are the top customers.</p><p><em>Next step:</em> check whether those customers are also profitable, because a large customer with a low margin can be a cost rather than a gain.</p></div></article>
     </div>
   </section>
 
@@ -60,20 +72,68 @@
     <div class="wrap">
       <h2>The three report pages</h2>
 
-      <h3 style="margin:1.5rem 0 .25rem;font:700 1.25rem var(--head)">Executive Overview</h3>
+      <h3 class="sub">Executive Overview</h3>
       <p>KPI cards, sales and profit trends, category analysis, and customer segment performance.</p>
-      <figure class="shot"><span class="ph">Executive Overview: sales, profit, orders and performance trends.</span><img src="assets/executive-overview.png" alt="Executive Overview page of the Superstore Power BI dashboard" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
+      <figure class="shot"><span class="ph">Executive Overview: sales, profit, orders and performance trends.</span><img src="assets/executive-overview.png" alt="Executive Overview page of the Superstore Power BI dashboard" width="1280" height="720" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
       <p class="cap">High-level KPIs, sales trends and profit trends.</p>
 
-      <h3 style="margin:2.5rem 0 .25rem;font:700 1.25rem var(--head)">Product Performance</h3>
+      <h3 class="sub">Product Performance</h3>
       <p>Top products by sales and profit, loss-making products, and sales versus profit.</p>
-      <figure class="shot"><span class="ph">Product Performance: product profitability, top performers and loss drivers.</span><img src="assets/product-performance.png" alt="Product Performance page of the Superstore Power BI dashboard" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
+      <figure class="shot"><span class="ph">Product Performance: product profitability, top performers and loss drivers.</span><img src="assets/product-performance.png" alt="Product Performance page of the Superstore Power BI dashboard" width="1280" height="720" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
       <p class="cap">Product profitability, top performers and loss drivers.</p>
 
-      <h3 style="margin:2.5rem 0 .25rem;font:700 1.25rem var(--head)">Customer &amp; Regional Analysis</h3>
+      <h3 class="sub">Customer &amp; Regional Analysis</h3>
       <p>Regional sales and profit, top customers, and geographic performance.</p>
-      <figure class="shot"><span class="ph">Customer &amp; Regional Analysis: customer contribution, regional performance and geographic insights.</span><img src="assets/customer-regional.png" alt="Customer and Regional Analysis page of the Superstore Power BI dashboard" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
+      <figure class="shot"><span class="ph">Customer &amp; Regional Analysis: customer contribution, regional performance and geographic insights.</span><img src="assets/customer-regional.png" alt="Customer and Regional Analysis page of the Superstore Power BI dashboard" width="1280" height="720" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
       <p class="cap">Customer contribution and regional performance.</p>
+    </div>
+  </section>
+
+  <section class="cream body">
+    <div class="wrap">
+      <h2>The DAX behind it</h2>
+      <p>The headline numbers come from a few base measures, and the margin measures build on them. Everything else in the report reuses these, so a number means the same thing on every page.</p>
+
+      <h3 class="sub">Base measures</h3>
+      <p>Total Orders counts unique Order IDs, not rows, because one order can have several line items and counting rows would overstate it. Profit Margin uses DIVIDE, which returns a blank instead of an error when a filter leaves no sales:</p>
+<pre class="code" tabindex="0"><code>Total Sales = SUM ( Orders[Sales] )
+
+Total Profit = SUM ( Orders[Profit] )
+
+Total Orders = DISTINCTCOUNT ( Orders[Order ID] )
+
+Profit Margin = DIVIDE ( [Total Profit], [Total Sales] )</code></pre>
+
+      <h3 class="sub">Margin compared with the whole business</h3>
+      <p>Margin Gap shows how far a category, product or region sits from the business-wide margin. ALL removes every filter on the Orders table, so the second part is always the overall 12.5% and does not move when a slicer or visual filters the first part. Furniture shows a gap of about &minus;10 points:</p>
+<pre class="code" tabindex="0"><code>Margin Gap =
+[Profit Margin]
+    - CALCULATE ( [Profit Margin], ALL ( Orders ) )</code></pre>
+
+      <h3 class="sub">Counting loss-making products</h3>
+      <p>Loss-Making Products evaluates Total Profit for each product and counts the ones below zero. VALUES gives the list of products in the current filter, so the count responds to category, region and segment slicers:</p>
+<pre class="code" tabindex="0"><code>Loss-Making Products =
+COUNTROWS (
+    FILTER ( VALUES ( Orders[Product Name] ), [Total Profit] &lt; 0 )
+)</code></pre>
+    </div>
+  </section>
+
+  <section class="mint">
+    <div class="wrap">
+      <h2>Design decisions</h2>
+      <p class="lede">Each decision below answers a real question about how the numbers should be read.</p>
+      <article class="proj"><div><h3>Margin, not just profit</h3></div><div><p>A category with large sales can show a large profit and still be weak. Showing margin next to profit makes a category like Furniture stand out even though its sales are strong.</p></div></article>
+      <article class="proj"><div><h3>Headline numbers first</h3></div><div><p>The four KPI cards sit at the top of the first page, so a reader sees the overall picture before any breakdown and can judge each chart against it.</p></div></article>
+      <article class="proj"><div><h3>One page per question</h3></div><div><p>The report splits into an overview, a product page and a customer and region page, so each page answers one set of questions instead of crowding everything onto one canvas.</p></div></article>
+      <article class="proj"><div><h3>One definition per measure</h3></div><div><p>Margin, orders and the loss count are each defined once and reused, so the number on the overview matches the number on every other page.</p></div></article>
+    </div>
+  </section>
+
+  <section class="cream body">
+    <div class="wrap">
+      <h2>What this report does not do</h2>
+      <p>The Superstore data is a public practice dataset, not company data, so there is no business to check the findings against. The report shows where margin is weak, but it does not prove why. The next steps above are the questions I would ask before recommending a change, such as to pricing or discounts.</p>
     </div>
   </section>
 
