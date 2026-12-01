@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Customer Aging Dashboard | Ginno Citra</title>
 <meta name="description" content="Power BI customer aging dashboard with DAX aging buckets, a top past-due chart and invoice-level drillthrough.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ginno Citra">
+<meta property="og:title" content="Customer Aging Dashboard | Ginno Citra">
+<meta property="og:description" content="Power BI customer aging dashboard with DAX aging buckets, a top past-due chart and invoice-level drillthrough.">
+<meta property="og:image" content="https://ginno-citra.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ginno Citra, Power BI Developer: business intelligence and automation">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,14 +123,14 @@
       <h2>The DAX behind it</h2>
       <p>Three pieces of DAX drive the aging numbers: a Months Back column, the Aging Bucket column, and the Over 90 Days measure.</p>
 
-      <h3 style="margin:2rem 0 .25rem;font:700 1.25rem var(--head)">Months Back</h3>
+      <h3 class="sub">Months Back</h3>
       <p>Months Back turns each charge's Posting Date into a whole number of billing months before the snapshot month: 0 for April 2025 billing, 1 for March, and so on. The year difference is multiplied by 12 so that charges from earlier years count correctly, and then the month difference is added. The ledger holds no charges after the snapshot month, so it is never negative.</p>
 <pre class="code" tabindex="0"><code>Months Back =
 ( YEAR ( DATE ( 2025, 4, 30 ) ) - YEAR ( 'Customer Ledger Entries'[Posting Date] ) ) * 12
     + MONTH ( DATE ( 2025, 4, 30 ) ) - MONTH ( 'Customer Ledger Entries'[Posting Date] )</code></pre>
       <p>The snapshot date is written into the formula as April 30, 2025, which keeps the numbers fixed and matches the anonymized data. A live report would take the date from the latest posting date or the end of the current month instead.</p>
 
-      <h3 style="margin:2rem 0 .25rem;font:700 1.25rem var(--head)">Aging Bucket</h3>
+      <h3 class="sub">Aging Bucket</h3>
       <p>The conditions are checked from top to bottom and the first match wins, so payments are caught first and labeled as advance payments instead of landing in an aging bucket.</p>
 <pre class="code" tabindex="0"><code>Aging Bucket =
 SWITCH (
@@ -137,7 +146,7 @@ SWITCH (
       <figure class="shot"><span class="ph">The Aging Bucket calculated column in Power BI Desktop.</span><a href="assets/aging-bucket-formula.png" target="_blank" rel="noopener"><img src="assets/aging-bucket-formula.png" alt="The Aging Bucket formula as shown in the Power BI Desktop formula bar" onload="this.closest('figure').classList.add('ok')" onerror="this.remove()"></a></figure>
       <p class="cap">The same formula in the Power BI Desktop formula bar. Click the image to see it full size.</p>
 
-      <h3 style="margin:2rem 0 .25rem;font:700 1.25rem var(--head)">Over 90 Days</h3>
+      <h3 class="sub">Over 90 Days</h3>
       <p>Over 90 Days is built on Net Balance, which adds up the Remaining Amount of the ledger rows. A Months Back of 3 or more means three or more billing months back, which the report labels over 90 days, and advance payments are left out so they don't offset it:</p>
 <pre class="code" tabindex="0"><code>Net Balance = SUM ( 'Customer Ledger Entries'[Remaining Amount] )
 
