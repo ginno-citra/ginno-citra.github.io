@@ -66,7 +66,7 @@
       <figure class="shot"><span class="ph">The Masked Email custom column in the Power Query formula bar.</span><a href="assets/email-masking-powerquery.png" target="_blank" rel="noopener"><img src="assets/email-masking-powerquery.png" alt="Power Query formula bar showing the Masked Email custom column that keeps the first character, three asterisks and everything from the @ onward" onload="this.closest('figure').classList.add('ok')" onerror="this.remove()"></a></figure>
       <p class="cap">The same step in the Power Query formula bar. Click the image to see it full size.</p>
       <p>Right after this step, the original Recipient Email Address column is removed in Power Query. The full address never loads into the model, so it is not in the published report at all, not even as a hidden column. The report shows only the Masked Email column. Exact addresses stay in the per-project Excel files on SharePoint, for the people who have access to them.</p>
-      <p><strong>This portfolio version.</strong> Without Premium capacity, viewing a report with row-level security in the Power BI Service needs a license for each viewer, so the work version doesn't use it. I built this version to show how that security would work: dynamic row-level security, tested in Power BI Desktop with View as.</p>
+      <p><strong>This portfolio version.</strong> Most of the people who use the work version don't have Power BI licenses, and without Premium capacity, viewing a report with row-level security in the Power BI Service needs a license for each viewer, so the work version doesn't use it. I recreated the security setup on my personal account to show how it would work: dynamic row-level security, tested in Power BI Desktop with View as.</p>
     </div>
   </section>
 
@@ -102,7 +102,7 @@ LOWER ( [UserEmail] ) = LOWER ( USERPRINCIPALNAME () )</code></pre>
 Projects Accessible =
 DISTINCTCOUNT ( 'Project Dimension'[Project] )</code></pre>
       <p>Adding or removing a manager means editing one row in the UserProjectAccess table, with no change to the report or the role. Because the role filters on the signed-in account, one report can serve any number of managers.</p>
-      <p>I tested it with View as in Power BI Desktop, using a manager account from the access table. I don't have a Power BI Pro license, so this project has not been published to the Power BI Service. There, managers would be added to the Project Access role in the dataset's security settings. The same report shows very different numbers:</p>
+      <p>I recreated this security setup on my personal account, which has no Power BI Pro license, so I tested it with View as in Power BI Desktop, using a manager account from the access table, and have not published it to the Power BI Service. There, managers would be added to the Project Access role in the dataset's security settings. The same report shows very different numbers:</p>
       <div class="tablewrap">
       <table class="cmp">
         <thead><tr><th></th><th>Full access</th><th>Manager view</th></tr></thead>
